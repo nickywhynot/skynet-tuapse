@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1044ed">
+<meta name="description" content="Неофициальная демонстрация нового сайта провайдера СкайНэт в Туапсе.">
+<title>СкайНэт · Интернет по вашему адресу</title>
+<link rel="icon" href="signal.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script defer src="app.js"></script>
+</head><body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="wrap header"><a class="brand" href="#" aria-label="СкайНэт, на главную"><img src="signal.svg" width="36" height="36" alt="">СкайНэт</a><nav aria-label="Основное меню"><a href="#tariffs">Тарифы</a><a href="#support">Поддержка</a><a href="#payment">Оплата</a></nav><a href="https://www.tuapsenet.ru/" class="cabinet">Сайт провайдера</a></header>
+<main id="main">
+<section class="hero" aria-labelledby="main-title">
+ <svg class="fiber" viewBox="0 0 1450 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="line" x1="0%" x2="100%"><stop stop-color="#6ce8ff" stop-opacity="0"/><stop offset=".52" stop-color="#6ce8ff" stop-opacity=".85"/><stop offset="1" stop-color="#8eddff" stop-opacity=".12"/></linearGradient></defs><g stroke="url(#line)" fill="none" stroke-width="1.25"><path d="M-30 470C250 465 388 508 603 419S896 210 1470 203"/><path d="M-30 490C225 474 402 499 603 438S947 223 1490 250"/><path d="M-30 509C264 482 406 507 614 454S989 271 1490 303"/><path d="M-30 535C261 501 433 538 638 469S1070 310 1500 350"/><path d="M-30 455C283 445 397 480 586 385S848 167 1490 156"/></g><g fill="#aaf3ff"><circle cx="414" cy="466" r="3"/><circle cx="534" cy="462" r="3"/><circle cx="604" cy="419" r="4"/><circle cx="278" cy="490" r="3"/></g></svg>
+ <div class="wrap hero-grid">
+  <div class="pitch"><p class="kicker">Туапсе и район</p><h1 id="main-title">Интернет<br>по вашему адресу</h1><p>Для квартиры и частного дома. Укажите адрес, чтобы уточнить возможность подключения.</p><a class="ghost" href="#tariffs">Смотреть тарифы</a></div>
+  <div class="panel" id="address"><h2>Куда провести интернет?</h2>
+   <form id="address-form">
+    <fieldset class="type"><legend class="sr">Тип жилья</legend><label><input type="radio" name="housing" value="flat" checked><span>Квартира</span></label><label><input type="radio" name="housing" value="house"><span>Частный дом</span></label></fieldset>
+    <p class="chosen" id="chosen" hidden><span id="chosen-text"></span><button id="remove-plan" type="button">Убрать</button></p>
+    <label for="city">Населённый пункт</label><input type="text" id="city" name="city" autocomplete="off" maxlength="70" placeholder="Например, Туапсе" required>
+    <div class="address-fields"><div><label for="street">Улица</label><input type="text" id="street" name="street" autocomplete="off" maxlength="100" placeholder="Название улицы" required></div><div><label for="house">Дом</label><input type="text" id="house" name="house" autocomplete="off" maxlength="24" placeholder="Номер" required></div></div>
+    <button class="btn" type="submit" id="address-next" disabled>Уточнить подключение</button>
+    <p class="hint">Демо: доступность по адресу не проверяется.</p>
+    <noscript><p class="hint">Для работы формы нужен JavaScript.</p></noscript>
+   </form>
+   <form id="phone-form" hidden>
+    <div class="address-summary" id="address-summary"></div>
+    <label for="phone">Телефон для связи</label><input type="tel" id="phone" name="phone" autocomplete="off" inputmode="tel" maxlength="24" placeholder="+7 900 000-00-00" required>
+    <button class="btn" type="submit">Подготовить черновик</button><button type="button" class="link-button" id="back">Изменить адрес</button>
+    <p class="hint">Введите тестовый номер. Данные не отправляются и не сохраняются сайтом.</p>
+   </form>
+   <section id="result" hidden aria-labelledby="result-title">
+    <h3 id="result-title" tabindex="-1">Черновик готов</h3><label for="draft">Запрос на подключение</label><textarea id="draft" rows="6"></textarea><div class="result-actions"><button class="btn" type="button" id="copy">Скопировать</button><button class="link-button" type="button" id="edit">Изменить данные</button></div><p class="hint" id="feedback" aria-live="polite"></p>
+   </section>
+  </div>
+ </div>
+</section>
+<nav class="quick wrap" aria-label="Быстрые ссылки"><a href="#tariffs"><b>Тарифы</b><span>Сравнить условия</span></a><a href="#payment"><b>Оплата</b><span>Официальные способы</span></a><a href="#support"><b>Поддержка</b><span>Помощь абонентам</span></a></nav>
+<section id="tariffs" class="wrap section" aria-labelledby="tariff-title">
+ <div class="section-top"><div><p class="kicker">Интернет для дома</p><h2 id="tariff-title">Сравните тарифы</h2></div>
+ <fieldset class="type" id="tariff-filter"><legend class="sr">Показать тарифы для типа жилья</legend><label><input type="radio" name="tariff-kind" value="flat" checked><span>Квартира</span></label><label><input type="radio" name="tariff-kind" value="house"><span>Частный дом</span></label></fieldset></div>
+ <p class="tariff-note"><strong>Пример сравнения.</strong> Скорости и названия на карточках условные. Актуальные условия и доступность уточняет провайдер.</p>
+ <div id="cards" class="cards"></div>
+</section>
+<section class="subscriber">
+ <div class="wrap section"><p class="kicker">Для действующих абонентов</p><h2>Уже со СкайНэт?</h2>
+ <div class="subscriber-grid">
+  <article id="payment"><h3>Оплатить интернет</h3><p>Посмотрите способы оплаты на официальном сайте. Это демо не принимает платежи.</p><a href="https://www.tuapsenet.ru/oplata/oplata-eirc.php">Оплата через ЕИРЦ</a></article>
+  <article id="support"><h3>Техническая поддержка</h3><p>По вопросам работы интернета звоните провайдеру.</p><a href="tel:+79184730429">+7 918 473-04-29</a></article>
+  <article><h3>Личный кабинет</h3><p>Откройте официальный сайт и выберите «Личный кабинет».</p><a href="https://www.tuapsenet.ru/">Открыть сайт провайдера</a></article>
+ </div></div>
+</section>
+</main><footer class="wrap footer"><a class="brand" href="#"><img src="signal.svg" alt="" width="29" height="29">СкайНэт</a><p>Неофициальный концепт для презентации. Здесь не принимают заявки и платежи.</p></footer>
+</body></html>
